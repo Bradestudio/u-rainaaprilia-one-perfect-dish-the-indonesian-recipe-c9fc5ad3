@@ -29,8 +29,14 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
+    # Gate: /output/entry.txt must be UTF-8 text of 1 to 1000 characters,
+    # not only white space. Refuse to write an entry that would fail it.
+    text = RECIPE.strip()
+    if not 1 <= len(text) <= 1000:
+        raise ValueError(f"recipe is {len(text)} characters, must be 1-1000")
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(RECIPE)
+        f.write(text)
+    print(f"wrote {OUTPUT_PATH} ({len(text)} characters)")
 
 
 if __name__ == "__main__":
